@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /*1*/
+         body {
+      background-color: #f5efe6;
+    }
+
+    /* Top menu */
+    .top-nav {
+      background-color: #c1a46c;
+    }
+
+    .top-nav a {
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    /* Main header */
+    .main-header {
+      background-color: #e7dccb;
+      padding: 15px 0;
+    }
+
+    .logo h3 {
+      font-weight: 700;
+      color: #b68a3a;
+      margin-bottom: 0;
+    }
+
+    .logo span {
+      color: #000;
+    }
+
+    .logo small {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .search-box {
+      max-width: 500px;
+    }
+
+    .icon-group i {
+      font-size: 20px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    .profile-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+/*2*/
+ /* Outer beige border */
+        .image-wrapper {
+            background-color: #e8ddca;   /* same beige color */
+            padding: 15px 0;
+        }
+
+        /* Image styling */
+        .image-wrapper img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+/*3*/        
+.section-bg {
+            background: #e8ddca;
+            padding: 40px 0;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        .restaurant-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+            position: relative;
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .heart-icon {
+            font-size: 26px;
+            color: #b89b63;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            cursor: pointer;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #b89b63;
+        }
+
+        .stars {
+            color: #dfff6d;
+            font-size: 18px;
+        }
+
+        .line {
+            height: 1px;
+            background: #ccc;
+            margin: 10px 0 15px 0;
+            width: 100%;
+        }
+/*4*/
+.footer {
+        background: #B89A5A; 
+        padding: 50px 40px;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .footer h4 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .footer ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer ul li {
+        margin-bottom: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .footer ul li:hover {
+        opacity: 0.7;
+    }
+
+    /* Divider line */
+    .footer-line {
+        border-top: 1px solid #E5D5B3;
+        margin: 40px 0;
+    }
+
+    .footer-bottom-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        color: white;
+        font-size: 17px;
+    }
+
+    .footer-bottom-links div {
+        margin-bottom: 10px;
+    }
+ /*9 */
+.footer-bottom {
+    background: #222; 
+    padding: 30px 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.footer-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.footer-copy {
+    width: 100%;
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.footer-social img {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-social img:hover {
+    transform: scale(1.1);
+}
+
+.footer-contact {
+    text-align: right;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.footer-contact p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom-container {
+        text-align: center;
+    }
+
+    .footer-contact {
+        width: 100%;
+        text-align: center;
+        margin-top: 20px;
+    }
+}
+
+    </style>
+
+</head>
+<body>
+    
+<!-- Top Navigation -->
+<div class="top-nav py-2">
+  <div class="container d-flex justify-content-center gap-auto flex-wrap">
+    <a href="Home.html">Home</a>
+    <a href="Reservation.html">Reservation</a>
+    <a href="Blog.html">Blog</a>
+    <a href="About Us.html">About us</a>
+    <a href="Contact Us.html">Contact us</a>
+    <a href="Help.html">Help</a>
+  </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+  <div class="container">
+    <div class="row align-items-center gy-3">
+
+      <!-- Logo -->
+      <div class="col-lg-3 col-md-4 text-center text-md-start logo">
+        <h3>Book<span>mytable</span></h3>
+        <small>Never wait for your meal</small>
+      </div>
+
+      <!-- Search -->
+      <div class="col-lg-6 col-md-8">
+        <div class="input-group search-box mx-auto">
+          <input type="text" class="form-control rounded-start-pill" placeholder="Search">
+          <button class="btn btn-light rounded-end-pill">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Icons -->
+      <div class="col-lg-3 text-center text-lg-end icon-group">
+        <i class="bi bi-bell"></i>
+        <i class="bi bi-heart"></i>
+        <img src="Photo by Dani.png" alt="profile" class="profile-img">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+ <div class="image-wrapper">
+        <img src="unsplash_F4sopwQE8qw.png" alt="Restaurant Image">
+    </div>
+
+ <!-- Main Section -->
+    <div class="section-bg">
+        <div class="container">
+
+            <h2 class="title">Perfect Buffet Restaurant in Chennai</h2>
+
+            <!-- 1st Restaurant -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <img src="Frame 429.png" class="restaurant-image" alt="">
+                </div>
+                <div class="col-md-6">
+                    <div class="restaurant-card">
+                        <div class="heart-icon">♡</div>
+
+                        <h3>Grant Buffet</h3>
+                        <p>Viman nagar</p>
+
+                        <div class="line"></div>
+
+                        <p>North Indian, Mohali, Italian, BBQ</p>
+
+                        <p>Cost for two :</p>
+                        <p class="price">Rs.1000</p>
+
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2nd Restaurant -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <img src="unsplash_tXQKzLpfnHs.png" class="restaurant-image" alt="">
+                </div>
+                <div class="col-md-6">
+                    <div class="restaurant-card">
+                        <div class="heart-icon">♡</div>
+
+                        <h3>Spice Chicken</h3>
+                        <p>Viman nagar</p>
+
+                        <div class="line"></div>
+
+                        <p>North Indian, Mohali, Italian, BBQ</p>
+
+                        <p>Cost for two :</p>
+                        <p class="price">Rs.1000</p>
+
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- 3st Restaurant -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <img src="unsplash_F4sopwQE8qw.png" class="restaurant-image" alt="">
+                </div>
+                <div class="col-md-6">
+                    <div class="restaurant-card">
+                        <div class="heart-icon">♡</div>
+
+                        <h3>Cigreee</h3>
+                        <p>Viman nagar</p>
+
+                        <div class="line"></div>
+
+                        <p>North Indian, Mohali, Italian, BBQ</p>
+
+                        <p>Cost for two :</p>
+                        <p class="price">Rs.1000</p>
+
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4st Restaurant -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <img src="unsplash_SL9M5sBHOyE.png" class="restaurant-image" alt="">
+                </div>
+                <div class="col-md-6">
+                    <div class="restaurant-card">
+                        <div class="heart-icon">♡</div>
+
+                        <h3>Taste of Pujab</h3>
+                        <p>Viman nagar</p>
+
+                        <div class="line"></div>
+
+                        <p>North Indian, Mohali, Italian, BBQ</p>
+
+                        <p>Cost for two :</p>
+                        <p class="price">Rs.1000</p>
+
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+                      
+        </div>
+    </div>
+
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-top">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                    <li>Customer Reviews</li>
+                    <li>Add Your Restaurent</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Policy Info</h4>
+                <ul>
+                    <li>Terms & Conditions</li>
+                    <li>Cookies Policy</li>
+                    <li>Cancellation Policy</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Cities</h4>
+                <ul>
+                    <li>Chennai</li>
+                    <li>Banglore</li>
+                    <li>Hyderabad</li>
+                    <li>Mumbai</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Help</h4>
+                <ul>
+                    <li>Booking Status</li>
+                    <li>Add Restaurent</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Divider Line -->
+    <div class="footer-line"></div>
+
+    <!-- Bottom Links -->
+    <div class="footer-bottom-links">
+        <div>Restaurent in Chennai<br>
+        Restaurent in Banglore</div>
+        <div>Restaurent in Hyderabad<br>
+        Restaurent in Pune</div>
+        <div>Restaurent in Kolkata<br>
+        Restaurent in Mumbai</div>
+    </div>
+
+</footer>
+
+<footer class="footer-bottom">
+    <div class="footer-bottom-container">
+
+        <!-- LEFT: Copyright Text -->
+        <div class="footer-copy">
+            © 2025 Book My Table.Co.in. All rights reserved.
+        </div>
+
+        <!-- CENTER: Social Media Icons -->
+        <div class="footer-social">
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+        </div>
+
+        <!-- RIGHT: Contact Info -->
+        <div class="footer-contact">
+            <p>📞 (123) 8940–985498</p>
+            <p>✉️ Info@Bookmytable.com</p>
+            <p>📍 Chennai 54375387</p>
+        </div>
+
+    </div>
+</footer>
+
+
+
+</body>
+</html>

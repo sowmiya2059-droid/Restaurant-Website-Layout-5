@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout 5</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /*1*/
+       /* NAVBAR */
+        .top-nav {
+            background-color: #b89b63;
+            padding: 12px 0;
+        }
+        .top-nav a {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 500;
+            margin: 0 20px;
+        }
+        .top-nav a:hover {
+            color: #f5f3e7;
+        }
+
+        /* SEARCH SECTION */
+        .search-section {
+            background-color: #d8cbb6;
+            padding: 25px;
+        }
+        .brand-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .brand-title span {
+            color: #000;
+        }
+        .brand-subtext {
+            font-size: 14px;
+            color: #666;
+        }
+        .search-box input {
+            border-radius: 50px;
+            padding: 15px 20px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+        }
+        .search-btn {
+            background: #fff;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -60px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            background-color: #b89b63;
+            border: none;
+            color: #fff;
+            padding: 10px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    /*2*/
+ .hero-section {
+            background: url(Frame\ 419.png) center/cover no-repeat;
+            height: 350px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dim overlay */
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(2px);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+/*3*/
+.section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .city-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .city-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Hover animation (moving picture / zoom-in) */
+        .city-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .city-name {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+/*4*/
+.how-icon {
+            width: 90px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .how-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .how-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 10px;
+        }
+/*5*/        
+.review-banner {
+        width: 100%;
+        height: 300px; /* adjust depending on your design */
+        background-image: url(Frame\ 429.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .review-text {
+        font-size: 36px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 4px;
+        text-align: center;
+        text-shadow: 0px 1px 3px rgba(0,0,0,0.4);
+    }
+/*6*/
+.reviews-section {
+        background: #B2935A;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .review-card img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+    }
+
+    .review-name {
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .review-stars {
+        color: #FFF68F;
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .review-text {
+        color: white;
+        font-size: 15px;
+        font-weight: 500;
+    }
+/*7*/
+ .map-subscribe-section {
+        background: #F0E6D6;
+        padding: 40px 0;
+    }
+
+    .map-img {
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    .contact-item {
+        font-size: 17px;
+        margin-bottom: 10px;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+    }
+
+    .contact-item i {
+        font-size: 18px;
+    }
+
+    .subscribe-box input {
+        width: 70%;
+        padding: 12px 20px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+
+    .subscribe-box button {
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        background: #B2935A;
+        color: white;
+        font-size: 17px;
+        margin-left: 10px;
+        transition: 0.3s;
+    }
+
+    .subscribe-box button:hover {
+        background: #947845;
+    }
+
+    .section-heading {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #000;
+    }
+/*8*/
+ .footer {
+        background: #B89A5A; 
+        padding: 50px 40px;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .footer h4 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .footer ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer ul li {
+        margin-bottom: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .footer ul li:hover {
+        opacity: 0.7;
+    }
+
+    /* Divider line */
+    .footer-line {
+        border-top: 1px solid #E5D5B3;
+        margin: 40px 0;
+    }
+
+    .footer-bottom-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        color: white;
+        font-size: 17px;
+    }
+
+    .footer-bottom-links div {
+        margin-bottom: 10px;
+    }
+ /*9 */
+.footer-bottom {
+    background: #222; 
+    padding: 30px 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.footer-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.footer-copy {
+    width: 100%;
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.footer-social img {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-social img:hover {
+    transform: scale(1.1);
+}
+
+.footer-contact {
+    text-align: right;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.footer-contact p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom-container {
+        text-align: center;
+    }
+
+    .footer-contact {
+        width: 100%;
+        text-align: center;
+        margin-top: 20px;
+    }
+}
+
+    </style>
+
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <nav class="top-nav text-center">
+        <a href="Home.html">Home</a>
+        <a href="Reservation.html">Reservation</a>
+        <a href="Blog.html">Blog</a>
+        <a href="About Us.html">About us</a>
+        <a href="Contact Us.html">Contact us</a>
+        <a href="Help.html">Help</a>
+    </nav>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <div class="brand-title">Book <span>mytable</span></div>
+                    <div class="brand-subtext">Never wait for your meal</div>
+                </div>
+
+                <!-- Search bar -->
+                <div class="col-md-6">
+                    <div class="d-flex search-box">
+                        <input type="text" placeholder="Search">
+                        <button class="search-btn">
+                            🔍
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Register button -->
+                <div class="col-md-3 text-end">
+                    <button class="register-btn">Register</button>
+                </div>
+
+            </div>
+        </div>
+    </section>    
+
+ <div class="hero-section">
+        <div class="hero-text">
+            Book Table at your favourite restaurant and <br>
+            get served instantly
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+    <div class="container">
+
+        <h2 class="section-title">Explore restaurant your city</h2>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Card 1 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="city-card">
+                    <img src="unsplash_AGdxYn7e-5Q.png" alt="City Food">
+                </div>
+                <p class="city-name">Bangalore</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="city-card">
+                    <img src="unsplash_tsB97NwNX28.png" alt="City Food">
+                </div>
+                <p class="city-name">Chennai</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="city-card">
+                    <img src="unsplash_0sFJETeW64k.png" alt="City Food">
+                </div>
+                <p class="city-name">Mumbai</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="city-card">
+                    <img src="unsplash_AGdxYn7e-5Q.png" alt="City Food">
+                </div>
+                <p class="city-name">Hyderabad</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-section">
+        <h2 class="fw-bold mb-5">How it works</h2>
+
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <!-- 1 -->
+                <div class="col-md-3 col-6 mb-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" class="how-icon">
+                    <div class="how-text">Search restaurant</div>
+                </div>
+
+                <!-- 2 -->
+                <div class="col-md-3 col-6 mb-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" class="how-icon">
+                    <div class="how-text">Select date/time</div>
+                </div>
+
+                <!-- 3 -->
+                <div class="col-md-3 col-6 mb-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="how-icon">
+                    <div class="how-text">Reserve your table</div>
+                </div>
+
+                <!-- 4 -->
+                <div class="col-md-3 col-6 mb-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="how-icon">
+                    <div class="how-text">Get served instantly</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+ <!-- CUSTOMER REVIEW BANNER -->
+    <div class="review-banner">
+        <div class="review-text">Customer Reviews</div>
+    </div>   
+
+<!-- ================= CUSTOMER REVIEW SECTION ================= -->
+<section class="reviews-section">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <!-- Review 1 -->
+            <div class="col-md-4 col-sm-12 mb-4">
+                <div class="review-card">
+                    <img src="Photo by Patrick T'Kindt.png" alt="">
+                    <div class="review-name">Aman p.</div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">Great and excellent service</div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="col-md-4 col-sm-12 mb-4">
+                <div class="review-card">
+                    <img src="Photo by Lesly Juarez.png" alt="">
+                    <div class="review-name">David.p</div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">Great and excellent service</div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="col-md-4 col-sm-12 mb-4">
+                <div class="review-card">
+                    <img src="Photo by H Liu.png" alt="">
+                    <div class="review-name">Gopi.p</div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">Flexible Service</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="map-subscribe-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- LEFT: MAP + CONTACT -->
+            <div class="col-md-6 mb-4">
+              <img src="ChatGPT Image Jul 2, 2025, 06_41_54 PM 1.png" class="map-img" alt="Map">
+
+                <div class="mt-4">
+                    <div class="contact-item">
+                        <i class="bi bi-telephone-fill"></i> (123) 8940-985498
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i> Info@Bookmytable.com
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt-fill"></i> Chennai 54375387
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: SUBSCRIBE -->
+            <div class="col-md-6 text-center">
+                <div class="section-heading">Get offers in Your Inbox</div>
+
+                <div class="subscribe-box d-flex justify-content-center">
+                    <input type="text" placeholder="Enter your mail">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-top">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                    <li>Customer Reviews</li>
+                    <li>Add Your Restaurent</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Policy Info</h4>
+                <ul>
+                    <li>Terms & Conditions</li>
+                    <li>Cookies Policy</li>
+                    <li>Cancellation Policy</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Cities</h4>
+                <ul>
+                    <li>Chennai</li>
+                    <li>Banglore</li>
+                    <li>Hyderabad</li>
+                    <li>Mumbai</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Help</h4>
+                <ul>
+                    <li>Booking Status</li>
+                    <li>Add Restaurent</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Divider Line -->
+    <div class="footer-line"></div>
+
+    <!-- Bottom Links -->
+    <div class="footer-bottom-links">
+        <div>Restaurent in Chennai<br>
+        Restaurent in Banglore</div>
+        <div>Restaurent in Hyderabad<br>
+        Restaurent in Pune</div>
+        <div>Restaurent in Kolkata<br>
+        Restaurent in Mumbai</div>
+    </div>
+
+</footer>
+
+<footer class="footer-bottom">
+    <div class="footer-bottom-container">
+
+        <!-- LEFT: Copyright Text -->
+        <div class="footer-copy">
+            © 2025 Book My Table.Co.in. All rights reserved.
+        </div>
+
+        <!-- CENTER: Social Media Icons -->
+        <div class="footer-social">
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+        </div>
+
+        <!-- RIGHT: Contact Info -->
+        <div class="footer-contact">
+            <p>📞 (123) 8940–985498</p>
+            <p>✉️ Info@Bookmytable.com</p>
+            <p>📍 Chennai 54375387</p>
+        </div>
+
+    </div>
+</footer>
+
+
+
+</body>
+</html>
